@@ -33,6 +33,7 @@ function custom_block_types($allowed_blocks, $editor_context) {
         'core/list-item',
         'core/image',
         'core/quote',
+        'core/table',
         'core/embed',
         'core/html',
         'core/shortcode',
