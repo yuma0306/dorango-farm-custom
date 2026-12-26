@@ -1,160 +1,180 @@
-@use '../global/import' as *;
-@use '../config/import' as *;
+@use "../global/import" as *;
+@use "../config/import" as *;
 
 @include pc {
-	@scope (.wysiwyg-v2) to (.overwrite) {
-		.wp-block-image {
-			display: block;
-			width: min(100%, 640px);
-		}
-		:where(a:not(.text-link)) {
-			@include incLinkTextPC();
-		}
-		iframe {
-			display: block;
-			aspect-ratio: 16 / 9;
-			width: min(100%, 640px);
-		}
-		ul {
-			@include incListPC();
-		}
-		ol {
-			position: relative;
-			display: grid;
-			gap: 15px;
-			background-color: $primary03;
-			padding: 20px 30px;
-			counter-reset: number 0;
-			li {
-				position: relative;
-				padding-left: 30px;
-				font-weight: $fwMedium;
-				&::before {
-					display: grid;
-					place-content: center;
-					position: absolute;
-					top: -1em;
-					left: 0;
-					transform: translateY(50%);
-					width: 25px;
-					height: 25px;
-					border-radius: 50%;
-					background: $brown01;
-					color: $white01;
-					font-weight: $fwMedium;
-					counter-increment: number 1;
-					content: counter(number);
-				}
-			}
-		}
-		blockquote {
-			position: relative;
-			display: grid;
-			gap: 10px;
-			padding: 20px 30px;
-			background-color: $primary03;
-			&::before {
-				position: absolute;
-				top: 0;
-				left: 0;
-				transform: translateY(-50%);
-				width: 30px;
-				height: 30px;
-				background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
-				content: "";
-			}
-			&::after {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				transform: translateY(50%) rotate(180deg);
-				width: 30px;
-				height: 30px;
-				background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
-				content: "";
-			}
-			* {
-				margin: 0;
-			}
-		}
-	}
+  @scope (.wysiwyg-v2) to (.overwrite) {
+    .wp-block-image {
+      display: block;
+      width: min(100%, 640px);
+    }
+    :where(a:not(.text-link)) {
+      @include incLinkTextPC();
+    }
+    iframe {
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: min(100%, 640px);
+    }
+    ul {
+      @include incListPC();
+    }
+    ol {
+      position: relative;
+      display: grid;
+      gap: 15px;
+      background-color: $primary03;
+      padding: 20px 30px;
+      counter-reset: number 0;
+      li {
+        position: relative;
+        padding-left: 30px;
+        font-weight: $fwMedium;
+        &::before {
+          display: grid;
+          place-content: center;
+          position: absolute;
+          top: -1em;
+          left: 0;
+          transform: translateY(50%);
+          width: 25px;
+          height: 25px;
+          border-radius: 50%;
+          background: $brown01;
+          color: $white01;
+          font-weight: $fwMedium;
+          counter-increment: number 1;
+          content: counter(number);
+        }
+      }
+    }
+    blockquote {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      padding: 20px 30px;
+      background-color: $primary03;
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
+        content: "";
+      }
+      &::after {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        transform: translateY(50%) rotate(180deg);
+        width: 30px;
+        height: 30px;
+        background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
+        content: "";
+      }
+      * {
+        margin: 0;
+      }
+    }
+    .wp-block-table {
+      table {
+        thead {
+          border-bottom: 1px solid;
+          th {
+            background-color: $primary03;
+          }
+        }
+      }
+    }
+  }
 }
 
 @include sp {
-	@scope (.wysiwyg-v2) to (.overwrite) {
-		:where(a:not(.text-link)) {
-			@include incLinkTextSP();
-		}
-		.wp-block-image {
-			display: block;
-			width: 100%;
-		}
-		iframe {
-			display: block;
-			aspect-ratio: 16 / 9;
-			width: 100%;
-		}
-		ul {
-			@include incListSP();
-		}
-		ol {
-			position: relative;
-			display: grid;
-			gap: vw(15);
-			background-color: $primary03;
-			padding: vw(20);
-			counter-reset: number 0;
-			li {
-				position: relative;
-				padding-left: vw(30);
-				font-weight: $fwMedium;
-				&::before {
-					display: grid;
-					place-content: center;
-					position: absolute;
-					top: -1em;
-					left: 0;
-					transform: translateY(50%);
-					width: vw(25);
-					height: vw(25);
-					border-radius: 50%;
-					background: $brown01;
-					color: $white01;
-					font-weight: $fwMedium;
-					counter-increment: number 1;
-					content: counter(number);
-				}
-			}
-		}
-		blockquote {
-			position: relative;
-			display: grid;
-			gap: vw(10);
-			padding: vw(20) vw(30);
-			background-color: $primary03;
-			&::before {
-				position: absolute;
-				top: 0;
-				left: 0;
-				transform: translateY(-50%);
-				width: vw(30);
-				height: vw(30);
-				background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
-				content: "";
-			}
-			&::after {
-				position: absolute;
-				bottom: 0;
-				right: 0;
-				transform: translateY(50%) rotate(180deg);
-				width: vw(30);
-				height: vw(30);
-				background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
-				content: "";
-			}
-			* {
-				margin: 0;
-			}
-		}
-	}
+  @scope (.wysiwyg-v2) to (.overwrite) {
+    :where(a:not(.text-link)) {
+      @include incLinkTextSP();
+    }
+    .wp-block-image {
+      display: block;
+      width: 100%;
+    }
+    iframe {
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    ul {
+      @include incListSP();
+    }
+    ol {
+      position: relative;
+      display: grid;
+      gap: vw(15);
+      background-color: $primary03;
+      padding: vw(20);
+      counter-reset: number 0;
+      li {
+        position: relative;
+        padding-left: vw(30);
+        font-weight: $fwMedium;
+        &::before {
+          display: grid;
+          place-content: center;
+          position: absolute;
+          top: -1em;
+          left: 0;
+          transform: translateY(50%);
+          width: vw(25);
+          height: vw(25);
+          border-radius: 50%;
+          background: $brown01;
+          color: $white01;
+          font-weight: $fwMedium;
+          counter-increment: number 1;
+          content: counter(number);
+        }
+      }
+    }
+    blockquote {
+      position: relative;
+      display: grid;
+      gap: vw(10);
+      padding: vw(20) vw(30);
+      background-color: $primary03;
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translateY(-50%);
+        width: vw(30);
+        height: vw(30);
+        background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
+        content: "";
+      }
+      &::after {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        transform: translateY(50%) rotate(180deg);
+        width: vw(30);
+        height: vw(30);
+        background: url(#{$imgPath}/icon-quote.svg) no-repeat center / contain;
+        content: "";
+      }
+      * {
+        margin: 0;
+      }
+    }
+    .wp-block-table {
+      table {
+        thead {
+          border-bottom: vw(1) solid;
+          th {
+            background-color: $primary03;
+          }
+        }
+      }
+    }
+  }
 }
