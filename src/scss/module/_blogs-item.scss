@@ -1,144 +1,146 @@
-@use '../global/import' as *;
-@use '../config/import' as *;
+@use "../global/import" as *;
+@use "../config/import" as *;
 
 .blogs-item {
-	$this: &;
-	position: relative;
-	background: $white01;
-	overflow: hidden;
-	&__badge {
-		position: absolute;
-		top: 0;
-		left: 0;
-		z-index: $aboveZIndex;
-		background-color: $primary02;
-		color: $white01;
-		font-weight: $fwBold;
-	}
-	&__link {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		height: 100%;
-		&:hover {
-			#{$this}__img {
-				scale: $scale;
-			}
-			#{$this}__text {
-				text-decoration: none;
-				opacity: $opacity;
-			}
-			#{$this}__date {
-				opacity: $opacity;
-			}
-		}
-	}
-	&__block {
-		color: $brown01;
-	}
-	&__thumb {
-		overflow: hidden;
-	}
-	&__img {
-		transition: scale $transition;
-		height: 100%;
-	}
-	&__dates {
-		display: flex;
-	}
-	&__date {
-		display: inline-flex;
-		align-items: center;
-		font-weight: $fwMedium;
-	}
-	&__icon {
-		display: block;
-		flex-shrink: 0;
-		background-color: $brown01;
-		-webkit-mask-repeat: no-repeat;
-		mask-repeat: no-repeat;
-		-webkit-mask-position: center;
-		mask-position: center;
-		-webkit-mask-size: contain;
-		mask-size: contain;
-		&--pencil {
-			-webkit-mask-image: url(#{$imgPath}/icon-pencil.svg);
-			mask-image: url(#{$imgPath}/icon-pencil.svg);
-		}
-		&--update {
-			-webkit-mask-image: url(#{$imgPath}/icon-update.svg);
-			mask-image: url(#{$imgPath}/icon-update.svg);
-		}
-	}
-	&__text {
-		text-decoration: underline;
-		font-weight: $fwMedium;
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 4;
-		overflow: hidden;
-	}
+  $this: &;
+  position: relative;
+  background: $white01;
+  overflow: hidden;
+  border-style: solid;
+  border-color: $gray02;
+  &__badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: $aboveZIndex;
+    background-color: $primary02;
+    color: $white01;
+    font-weight: $fwBold;
+  }
+  &__link {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    &:hover {
+      #{$this}__img {
+        scale: $scale;
+      }
+      #{$this}__text {
+        text-decoration: none;
+        opacity: $opacity;
+      }
+      #{$this}__date {
+        opacity: $opacity;
+      }
+    }
+  }
+  &__block {
+    color: $brown01;
+  }
+  &__thumb {
+    overflow: hidden;
+  }
+  &__img {
+    transition: scale $transition;
+    height: 100%;
+  }
+  &__dates {
+    display: flex;
+  }
+  &__date {
+    display: inline-flex;
+    align-items: center;
+    font-weight: $fwMedium;
+  }
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+    background-color: $brown01;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    &--pencil {
+      -webkit-mask-image: url(#{$imgPath}/icon-pencil.svg);
+      mask-image: url(#{$imgPath}/icon-pencil.svg);
+    }
+    &--update {
+      -webkit-mask-image: url(#{$imgPath}/icon-update.svg);
+      mask-image: url(#{$imgPath}/icon-update.svg);
+    }
+  }
+  &__text {
+    text-decoration: underline;
+    font-weight: $fwMedium;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+  }
 }
 
 @include pc {
-	.blogs-item {
-		height: 160px;
-		box-shadow: $primary03 0 0 1px 0px;
-		.wysiwyg-v2 & {
-			width: min(540px, 100%);
-		}
-		&__block {
-			padding: 15px;
-		}
-		&__img {
-			width: 100%;
-		}
-		&__dates {
-			gap: #{$spacing-6}px;
-		}
-		&__date {
-			gap: #{$spacing-6}px;
-			font-size: $fzSmallPC;
-		}
-		&__badge {
-			padding: #{$spacing-6}px #{$spacing-1}px;
-			font-size: $fzSmallPC;
-		}
-		&__icon {
-			width: 14px;
-			height: 14px;
-		}
-		&__text {
-			margin-top: 5px;
-		}
-	}
+  .blogs-item {
+    height: 160px;
+    border-width: 1px;
+    .wysiwyg-v2 & {
+      width: min(540px, 100%);
+    }
+    &__block {
+      padding: 15px;
+    }
+    &__img {
+      width: 100%;
+    }
+    &__dates {
+      gap: #{$spacing-6}px;
+    }
+    &__date {
+      gap: #{$spacing-6}px;
+      font-size: $fzSmallPC;
+    }
+    &__badge {
+      padding: #{$spacing-6}px #{$spacing-1}px;
+      font-size: $fzSmallPC;
+    }
+    &__icon {
+      width: 14px;
+      height: 14px;
+    }
+    &__text {
+      margin-top: 5px;
+    }
+  }
 }
 
 @include sp {
-	.blogs-item {
-		width: 100%;
-		height: vw(160);
-		box-shadow: $primary03 0 0 vw(2) 0;
-		&__block {
-			padding: vw($spacing-1);
-		}
-		&__dates {
-			gap: vw($spacing-6);
-			flex-direction: column;
-		}
-		&__date {
-			gap: vw($spacing-6);
-			font-size: $fzSmallSP;
-		}
-		&__badge {
-			padding: vw($spacing-6) vw($spacing-1);
-			font-size: $fzSmallSP;
-		}
-		&__icon {
-			width: vw(14);
-			height: vw(14);
-		}
-		&__text {
-			margin-top: vw(5);
-		}
-	}
+  .blogs-item {
+    width: 100%;
+    height: vw(160);
+    border-width: vw(1);
+    &__block {
+      padding: vw($spacing-1);
+    }
+    &__dates {
+      gap: vw($spacing-6);
+      flex-direction: column;
+    }
+    &__date {
+      gap: vw($spacing-6);
+      font-size: $fzSmallSP;
+    }
+    &__badge {
+      padding: vw($spacing-6) vw($spacing-1);
+      font-size: $fzSmallSP;
+    }
+    &__icon {
+      width: vw(14);
+      height: vw(14);
+    }
+    &__text {
+      margin-top: vw(5);
+    }
+  }
 }
