@@ -20,9 +20,6 @@ Redirect permanent /wp-sitemap.xml /sitemap.xml
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  RewriteCond %{REQUEST_URI} ^/zoo/lumphinee/$
-  RewriteRule ^(.*)$ https://nihonjinlog.com/thailand/water-monitor/ [R=301,L]
-
   RewriteCond %{REQUEST_URI} ^/classification/$
   RewriteRule ^(.*)$ /trivia/classification/ [R=301,L]
 
