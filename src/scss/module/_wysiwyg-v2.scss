@@ -1,6 +1,23 @@
 @use "../global/import" as *;
 @use "../config/import" as *;
 
+@scope (.wysiwyg-v2) to (.overwrite) {
+  .wp-block-table {
+    table {
+      thead {
+        th {
+          background-color: $primary03;
+        }
+      }
+      tbody {
+        td {
+          background-color: $white01;
+        }
+      }
+    }
+  }
+}
+
 @include pc {
   @scope (.wysiwyg-v2) to (.overwrite) {
     .wp-block-image {
@@ -81,9 +98,6 @@
       table {
         thead {
           border-bottom: 1px solid;
-          th {
-            background-color: $primary03;
-          }
         }
       }
     }
@@ -170,9 +184,6 @@
       table {
         thead {
           border-bottom: vw(1) solid;
-          th {
-            background-color: $primary03;
-          }
         }
       }
     }
