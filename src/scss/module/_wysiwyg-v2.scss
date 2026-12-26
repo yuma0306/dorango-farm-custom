@@ -24,8 +24,10 @@
       display: block;
       width: min(100%, 640px);
     }
-    :where(a:not(.text-link)) {
-      @include incLinkTextPC();
+    p {
+      a {
+        @include incLinkTextPC();
+      }
     }
     iframe {
       display: block;
@@ -106,8 +108,10 @@
 
 @include sp {
   @scope (.wysiwyg-v2) to (.overwrite) {
-    :where(a:not(.text-link)) {
-      @include incLinkTextSP();
+    p {
+      a {
+        @include incLinkTextSP();
+      }
     }
     .wp-block-image {
       display: block;

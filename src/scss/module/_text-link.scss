@@ -1,14 +1,14 @@
-@use '../global/import' as *;
-@use '../config/import' as *;
+@use "../global/import" as *;
+@use "../config/import" as *;
 
 @include pc {
-	.text-link {
-		@include incLinkTextPC();
-	}
+  .text-link {
+    @include incLinkTextPC();
+  }
 }
 
 @include sp {
-	.text-link {
-		@include incLinkTextSP();
-	}
+  .text-link {
+    @include incLinkTextSP();
+  }
 }
