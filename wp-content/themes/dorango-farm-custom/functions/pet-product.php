@@ -12,7 +12,7 @@ function pet_product_categories(): array {
 		'thermostat' => [
 			'title' => 'サーモスタット',
 			'icon' => 'icon-product-thermostat.svg',
-			'post_ids' => [4920],
+			'post_ids' => [4920, 5686],
 		],
 		'top_heater' => [
 			'title' => '上部ヒーター',
