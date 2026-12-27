@@ -78,6 +78,19 @@ const NAV_LINKS = [
 	],
 ];
 
+const SNS_LINKS = [
+	'x' => [
+		'href' => 'https://x.com/dorango_farm',
+		'label' => 'X',
+		'icon' => 'x',
+	],
+	'youtube' => [
+		'href' => 'https://www.youtube.com/@holy0306-n',
+		'label' => 'YouTube',
+		'icon' => 'youtube',
+	],
+];
+
 const HAMBURGER_LINK_KEYS = [
 	'home',
 	'favorite',
@@ -125,6 +138,20 @@ function get_nav_links(array $keys): array {
 			continue;
 		}
 		$links[] = NAV_LINKS[$key];
+	}
+	return $links;
+}
+
+function get_sns_links(?array $keys = null): array {
+	if ($keys === null) {
+		return array_values(SNS_LINKS);
+	}
+	$links = [];
+	foreach ($keys as $key) {
+		if (!isset(SNS_LINKS[$key])) {
+			continue;
+		}
+		$links[] = SNS_LINKS[$key];
 	}
 	return $links;
 }
