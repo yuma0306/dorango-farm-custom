@@ -9,16 +9,13 @@
 			<?php endforeach; ?>
 		</ul>
 		<ul class="footer__sns">
-			<li class="footer__sns-item">
-				<a href="https://x.com/dorango_farm" target="_blank" rel="noopener noreferrer" class="footer__sns-link" aria-label="X">
-					<span class="footer__sns-icon footer__sns-icon--x" aria-hidden="true"></span>
-				</a>
-			</li>
-			<li class="footer__sns-item">
-				<a href="https://www.youtube.com/@holy0306-n" target="_blank" rel="noopener noreferrer" class="footer__sns-link" aria-label="YouTube">
-					<span class="footer__sns-icon footer__sns-icon--youtube" aria-hidden="true"></span>
-				</a>
-			</li>
+			<?php foreach (get_sns_links() as $sns) : ?>
+				<li class="footer__sns-item">
+					<a href="<?php echo esc_url($sns['href']); ?>" target="_blank" rel="noopener noreferrer" class="footer__sns-link" aria-label="<?php echo esc_attr($sns['label']); ?>">
+						<span class="footer__sns-icon footer__sns-icon--<?php echo esc_attr($sns['icon']); ?>" aria-hidden="true"></span>
+					</a>
+				</li>
+			<?php endforeach; ?>
 		</ul>
 		<p class="footer__copy">&copy;<?php echo esc_html(get_bloginfo('name')); ?></p>
 		<a href="#" class="btn-top" data-gtm-event="<?php echo esc_attr(gtm_event('btn_top')); ?>">

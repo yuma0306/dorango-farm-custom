@@ -72,6 +72,7 @@
 					<?php get_template_part('include/ball-python-hub', null, ['exclude_id' => get_the_ID()]); ?>
 				<?php endif; ?>
 				<?php get_template_part('include/recent-posts', null, ['post_id' => get_the_ID()]); ?>
+				<?php get_template_part('include/author-profile'); ?>
 			</div>
 		</main>
 		<?php get_template_part('include/footer'); ?>
