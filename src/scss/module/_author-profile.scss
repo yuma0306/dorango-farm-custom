@@ -1,76 +1,63 @@
-@use '../global/import' as *;
-@use '../config/import' as *;
+@use "../global/import" as *;
+@use "../config/import" as *;
 
 .author-profile {
-	&__name {
-		font-weight: $fwBold;
-		color: $brown01;
-	}
+  &__name {
+    font-weight: $fwBold;
+    color: $brown01;
+  }
 
-	&__meta {
-		color: $primary04;
-		font-weight: $fwMedium;
-	}
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
-	&__links {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-	}
+  &__link-item {
+    display: inline-flex;
+    align-items: center;
 
-	&__link-item {
-		display: inline-flex;
-		align-items: center;
-
-		&:not(:last-child)::after {
-			content: '/';
-			color: $primary04;
-		}
-	}
+    &:not(:last-child)::after {
+      content: "/";
+      color: $primary04;
+    }
+  }
 }
 
 @include pc {
-	.author-profile {
-		&__name {
-			font-size: $fzMediumPC;
-		}
+  .author-profile {
+    &__name {
+      font-size: $fzMediumPC;
+    }
 
-		&__meta {
-			font-size: $fzSmallPC;
-		}
+    &__links {
+      gap: #{$spacing-1}px;
+      margin-top: #{$spacing-6}px;
+    }
 
-		&__links {
-			gap: #{$spacing-1}px;
-			margin-top: #{$spacing-6}px;
-		}
-
-		&__link-item {
-			&:not(:last-child)::after {
-				margin-left: #{$spacing-1}px;
-			}
-		}
-	}
+    &__link-item {
+      &:not(:last-child)::after {
+        margin-left: #{$spacing-1}px;
+      }
+    }
+  }
 }
 
 @include sp {
-	.author-profile {
-		&__name {
-			font-size: $fzMediumSP;
-		}
+  .author-profile {
+    &__name {
+      font-size: $fzMediumSP;
+    }
 
-		&__meta {
-			font-size: $fzSmallSP;
-		}
+    &__links {
+      gap: vw($spacing-1);
+      margin-top: vw($spacing-6);
+    }
 
-		&__links {
-			gap: vw($spacing-1);
-			margin-top: vw($spacing-6);
-		}
-
-		&__link-item {
-			&:not(:last-child)::after {
-				margin-left: vw($spacing-1);
-			}
-		}
-	}
+    &__link-item {
+      &:not(:last-child)::after {
+        margin-left: vw($spacing-1);
+      }
+    }
+  }
 }
